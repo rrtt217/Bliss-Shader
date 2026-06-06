@@ -801,7 +801,7 @@
 // const float HdrGamePaperWhiteBrightness = 203.f;
 // const float HdrUIBrightness = 203.f;
 
-#define TONEMAPHDR ToneMapHDR_AgX_minimal //[ToneMapHDR_AgX_minimal ToneMapHDR_NeuTwo]
+#define TONEMAPHDR ToneMapHDR_AgX_minimal //[ToneMapHDR_AgX_minimal ToneMapHDR_AgX ToneMapHDR_allenwp ToneMapHDR_NeuTwo_Modded ToneMapHDR_NeuTwo]
 
 ///////////////////////////////////////////
 // ----- FLOODFILL [LPV] SETTINGS ----- //
