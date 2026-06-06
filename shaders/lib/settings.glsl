@@ -785,6 +785,24 @@
 #define COLORWHEEL_OIT
 #endif
 
+/////////////////////////////////
+// ----- HDRMOD SETTINGS ----- //
+/////////////////////////////////
+
+#ifdef HDR_ENABLED //uniforms used from composite11 until final.
+//   #undef HDR_ENABLED
+  uniform float HdrGamePeakBrightness;
+  uniform float HdrGamePaperWhiteBrightness;
+  uniform float HdrUIBrightness;
+#endif
+
+// #define HDR_ENABLED // HDRMod forced enable for testing
+// const float HdrGamePeakBrightness = 1000.f;
+// const float HdrGamePaperWhiteBrightness = 203.f;
+// const float HdrUIBrightness = 203.f;
+
+#define TONEMAPHDR ToneMapHDR_AgX_minimal //[ToneMapHDR_AgX_minimal ToneMapHDR_NeuTwo]
+
 ///////////////////////////////////////////
 // ----- FLOODFILL [LPV] SETTINGS ----- //
 ///////////////////////////////////////////

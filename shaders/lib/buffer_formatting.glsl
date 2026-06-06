@@ -26,6 +26,13 @@ const int colortex15Format = RGBA8;
 	*/
 #endif
 
+#ifdef HDR_ENABLED
+	// Iris will read this last, and override declaration above
+	/*
+	const int colortex7Format = RGBA16F; // Upgrade to store HDR values
+	*/
+#endif
+
 const bool colortex0Clear = false;
 const bool colortex1Clear = false;
 const bool colortex2Clear = true;

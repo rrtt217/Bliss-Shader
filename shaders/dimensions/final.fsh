@@ -290,5 +290,13 @@ void main() {
     COLOR = vec3(ld(texture(depthtex1, texcoord*RENDER_SCALE).r));
   #endif
 
+  #ifdef HDR_ENABLED
+    COLOR = max(vec3(0), COLOR); // Clean
+    COLOR = sRGBToLinearUnclamped(COLOR); // Decode
+    COLOR = min(COLOR, vec3(HdrGamePeakBrightness / HdrGamePaperWhiteBrightness)); // Clamp Peak
+    COLOR *= HdrGamePaperWhiteBrightness / HdrUIBrightness; // UI Scaling
+    COLOR = LinearTosRGBUnclamped(COLOR); // Encode
+  #endif
+
   gl_FragColor.rgb = COLOR;
 }

@@ -1230,3 +1230,8 @@ option.USE_CUSTOM_DIFFUSE_LIGHTING_COLORS = Custom Diffuse Colors
  ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
 screen.DEBUG_SETTINGS = §cDebugging§r/Experimental Settings
  ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
+
+screen.HDRMOD_SETTINGS = HDRMod
+option.TONEMAPHDR = HDR Tonemapper
+    value.TONEMAPHDR.ToneMapHDR_AgX_minimal = AgX Minimal Extended
+    value.TONEMAPHDR.ToneMapHDR_NeuTwo = NeuTwo
