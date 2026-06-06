@@ -404,7 +404,7 @@ vec3 ToneMapHDR_NeuTwo( vec3 color, float peak ) {
     color = pow(color, vec3(1/2.2));
     {
         float luma = dot(color, vec3( 0.2126390059f, 0.7151686788f, 0.0721923154f));
-        color = luma + 1.25 * (color - luma);
+        color = luma + 1.1025 * (color - luma);
     }
     color = max(vec3(0.0), color);
     color = pow(color, vec3(2.2));
@@ -416,7 +416,7 @@ vec3 ToneMapHDR_NeuTwo( vec3 color, float peak ) {
 vec3 ToneMapHDR_AgX_minimal( vec3 color, float peak ) {
     // For HDR, there is no benefit going into AgX color space
     // Let it blowout BT709 normally
-    
+
     const float AgxMinEv = -12.47393;
 	const float AgxMaxEv = 4.026069;
     vec3 colorBack = color;
@@ -436,7 +436,7 @@ vec3 ToneMapHDR_AgX_minimal( vec3 color, float peak ) {
     color = pow(color, vec3(1/2.2));
     {
         float luma = dot(color, vec3( 0.2126390059f, 0.7151686788f, 0.0721923154f));
-        color = luma + 1.25 * (color - luma);
+        color = luma + 1.1025 * (color - luma);
     }
     color = max(vec3(0.0), color);
     color = pow(color, vec3(2.2));
