@@ -30,6 +30,14 @@ const int colortex17Format = RG16F;					// SR motion vectors (RG channels, UV sp
 #endif
 */
 
+
+#ifdef HDR_ENABLED
+	// Iris will read this last, and override declaration above
+	/*
+	const int colortex7Format = RGBA16F; // Upgrade to store HDR values
+	*/
+#endif
+
 //no need to clear the buffers, saves a few fps
 const bool colortex0Clear = false;
 const bool colortex1Clear = false;

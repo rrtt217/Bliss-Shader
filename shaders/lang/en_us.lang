@@ -1320,3 +1320,11 @@ option.DoF_Adaptation_Speed.comment = §bWhat is this?§r This controls how quic
 option.FAR_BLUR_ONLY.comment = §bWhat is this?§r make it such that it cannot do an unfocus blur on objects near you, only objects far away.
 option.REMOVE_HAND_BLUR.comment = §bWhat is this?§r remove all blurring on your hand.
 option.DOF_DISPERSION_MULT.comment = §bWhat is this?§r This adds a color offset for red and blue, for a cool effect.
+
+screen.HDRMOD_SETTINGS = HDRMod
+option.TONEMAPHDR = HDR Tonemapper
+    value.TONEMAPHDR.ToneMapHDR_AgX_minimal = AgX Minimal (Allen Pestaluky Curve)
+    value.TONEMAPHDR.ToneMapHDR_AgX = AgX (Allen Pestaluky Curve)
+    value.TONEMAPHDR.ToneMapHDR_allenwp = Allen Pestaluky Curve
+    value.TONEMAPHDR.ToneMapHDR_NeuTwo_Modded = NeuTwo (Stolen AgX Aprroximate Contrast + Saturation Boost)
+    value.TONEMAPHDR.ToneMapHDR_NeuTwo = NeuTwo
