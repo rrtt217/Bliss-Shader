@@ -7,7 +7,7 @@
     "opaqueDrawBuffers": [1, 8],
     "excludeLodsFromVanillaDepth": true,
     "translucentDrawBuffers": [16, 7, 11, 14],
-    #if SR_ENABLE
+    #if defined SR_INSTALLED && SR_SHOULD_APPLY_SCALE
     "taaOffset": "{ 
     return SRJitterOffset * texelSize; 
     }",
@@ -155,7 +155,7 @@
         "unsigned_WsunVecSmooth",
         "unsigned_WmoonVecSmooth",
         "isEyeInWater"
-        #if SR_ENABLE
+        #if defined SR_INSTALLED && SR_SHOULD_APPLY_SCALE
         ,
         "SRJitterOffset"
         #endif
