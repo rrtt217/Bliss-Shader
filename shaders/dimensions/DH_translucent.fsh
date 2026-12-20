@@ -246,6 +246,22 @@ vec3 applyBump(mat3 tbnMatrix, vec3 bump, float puddle_values){
 	return normalize(bump*tbnMatrix);
 }
 
+float maxof3(vec3 color) {
+  return max(color.x, max(color.y, color.z));
+}
+
+float thercp(float color){
+  return 1.0 / color;
+}
+
+vec3 tonemap(vec3 c) {
+  return c * thercp(maxof3(c) + 1.0);
+}
+
+vec3 invTonemap(vec3 c) { 
+  return c * thercp(1.0 - maxof3(c));
+}
+
 
 #define FORWARD_SPECULAR
 #define FORWARD_SSR_QUALITY 30 // [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100 200 300 400 500]
@@ -308,11 +324,20 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 		gl_FragData[0].rgb = vec3(1.0);
 		gl_FragData[0].a = 1.0;
 	#endif
-    
-	vec3 Albedo = toLinear(gl_FragData[0].rgb);
 
+    #if defined DISTANT_HORIZONS_TEXTURES && defined DH_TEXTURE_SUPPORT
+    	if (dh_hasTexture()) {
+    	    vec4 that = dh_sampleTexture();
+    	    // vec3 clampedColor = clamp(color.rgb * (that.rgb * 2.0), 0.0, 1.0);
+    	    // color.rgb = mix(color.rgb, clampedColor, that.a);
+			gl_FragData[0].rgb = clamp(gl_FragData[0].rgb * (that.rgb * 2.0), 0.0, 1.0);
+    	}
+	#endif
+
+	vec3 Albedo = toLinear(gl_FragData[0].rgb);
+	
 	#ifndef WhiteWorld
-	    #ifndef Vanilla_like_water
+	    #ifndef USE_WATER_BLOCK_TEXTURE
 	    	if (iswater){
 	    		Albedo = vec3(0.0);
 	    		gl_FragData[0].a = 1.0/255.0;
@@ -394,6 +419,7 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 		// f0 = 0.9;
 
         vec3 reflectedVector = reflect(normalize(viewPos), normals);
+		// reflectedVector.z = abs(reflectedVector.z);
 	    float normalDotEye = dot(normals, normalize(viewPos));
 
 	    float fresnel =  pow(clamp(1.0 + normalDotEye, 0.0, 1.0),5.0);
@@ -412,7 +438,7 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
             	previousPosition.xy = projMAD(dhPreviousProjection, previousPosition).xy / -previousPosition.z * 0.5 + 0.5;
             	if (previousPosition.x > 0.0 && previousPosition.y > 0.0 && previousPosition.x < 1.0 && previousPosition.y < 1.0) {
 					Reflections.a = 1.0;
-					Reflections.rgb = texture(colortex5, previousPosition.xy).rgb;
+					Reflections.rgb = invTonemap(texture(colortex5, previousPosition.xy).rgb/65000.0);
             	}
             }else{
 				if (rtPos.x > 0.0 && rtPos.y > 0.0 && rtPos.x < 1.0 && rtPos.y < 1.0) SSR_HIT_SKY_MASK = 1.0;
@@ -422,6 +448,10 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
             BackgroundReflection = skyCloudsFromTex(mat3(gbufferModelViewInverse) * reflectedVector, colortex4).rgb / 1200.0; 
         #endif
         #ifdef WATER_SUN_SPECULAR
+			roughness = 1.0-sqrt(roughness);
+			// roughness = mix(roughness, 0.6, pow(clamp(1.0 + normalDotEye, 0.0, 1.0),8.0));
+			roughness = mix( roughness, 0.6, pow(1-pow(1-clamp(length(viewPos)/1500.0, 0.0, 1.0),2),2));
+			roughness = pow(1.0-roughness,2.0);
             SunReflection = (DirectLightColor * Shadows) * GGX(normalize(normals), -normalize(viewPos), normalize(WsunVec2), roughness, f0) * (1.0-Reflections.a);
         #endif
 

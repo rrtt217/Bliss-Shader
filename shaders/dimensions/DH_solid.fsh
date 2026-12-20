@@ -60,6 +60,7 @@ float encodeVec2(float x,float y){
 uniform mat4 gbufferProjection;
 uniform mat4 gbufferProjectionInverse;
 uniform vec3 cameraPosition;
+uniform vec3 previousCameraPosition;
 
 vec3 toScreenSpace(vec3 p) {
 	vec4 iProjDiag = vec4(gbufferProjectionInverse[0].x, gbufferProjectionInverse[1].y, gbufferProjectionInverse[2].zw);
@@ -158,6 +159,7 @@ vec4 applyNoise(in vec4 fragColor, const in vec3 viewPos, const in float viewDis
     return vec4(newCol,1.0);
 }
 
+
 /* RENDERTARGETS:1,7,8 */
 void main() {
     
@@ -192,6 +194,15 @@ void main() {
 		vec4 Albedo = vec4(gcolor.rgb, 1.0);
 	#endif
 
+    #if defined DISTANT_HORIZONS_TEXTURES && defined DH_TEXTURE_SUPPORT
+    	if (dh_hasTexture()) {
+    	    vec4 that = dh_sampleTexture();
+    	    // vec3 clampedColor = clamp(color.rgb * (that.rgb * 2.0), 0.0, 1.0);
+    	    // color.rgb = mix(color.rgb, clampedColor, that.a);
+			Albedo.rgb = clamp(Albedo.rgb * (that.rgb * 2.0), 0.0, 1.0);
+    	}
+	#endif
+ 
 	#ifdef AEROCHROME_MODE
 		if(dh_material_id == DH_BLOCK_LEAVES || dh_material_id == DH_BLOCK_WATER) { // leaves and waterlogged blocks
 			float grey = dot(Albedo.rgb, vec3(0.2, 01.0, 0.07));

@@ -41,6 +41,9 @@ varying vec4 normalMat;
 varying vec3 binormal;
 varying vec4 tangent;
 varying vec3 flatnormal;
+#if defined CHUNK_FADE_EFFECT
+	varying float chunkFade;
+#endif
 
 #ifdef LARGE_WAVE_DISPLACEMENT
 varying vec3 largeWaveDisplacementNormal;
@@ -126,6 +129,10 @@ vec3 getWaveNormal(vec3 posxz, float range){
 //////////////////////////////VOID MAIN//////////////////////////////
 
 void main() {
+	#if defined CHUNK_FADE_EFFECT
+		chunkFade = 0.0;
+		chunkFade = mc_chunkFade;
+	#endif
 
  	gl_Position = ftransform();
 	#if defined ENTITIES && defined IS_IRIS
@@ -259,12 +266,12 @@ void main() {
 		gl_Position.xy = gl_Position.xy * RENDER_SCALE + RENDER_SCALE * gl_Position.w - gl_Position.w;
 	#endif
 	#if TAA_MODE > 0
-		#if defined ENTITIES && defined IS_IRIS
-		// remove jitter for nametags lol
-			if (entityId != 1600) gl_Position.xy += taaJitter * gl_Position.w*texelSize;
-		#else
+		// #if defined ENTITIES && defined IS_IRIS
+		// // remove jitter for nametags lol
+		// 	// if (entityId != 1600) gl_Position.xy += taaJitter * gl_Position.w*texelSize;
+		// #else
 			gl_Position.xy += taaJitter * gl_Position.w*texelSize;
-		#endif
+		// #endif
 	#endif
 
 	#if DOF_QUALITY == 5

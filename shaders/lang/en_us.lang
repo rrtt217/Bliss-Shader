@@ -161,6 +161,8 @@ screen.Ambient_light = Ambient Light
         option.LPV_VL_FOG_ILLUMINATION_BRIGHTNESS = Fog Light Propagation Brightness
             suffix.LPV_VL_FOG_ILLUMINATION_BRIGHTNESS=%
         option.VANILLA_LIGHTMAP_MASK = Vanilla Torch lightmap Mask
+        option.LPV_FRUSTUM_OFFSET = Shifting
+            suffix.LPV_FRUSTUM_OFFSET=%
 
     option.AO_in_sunlight = Apply AO to sunlight
     option.AO_Strength = AO Multiplier
@@ -214,7 +216,7 @@ screen.Ambient_light = Ambient Light
             value.HANDHELD_LIGHTSOURCE_SSRT_SHADOWS.1 = ON §bⓘ First & Third Person§r
             value.HANDHELD_LIGHTSOURCE_SSRT_SHADOWS.2 = ON §bⓘ First Person only§r
 
-        option.FLASHLIGHT_BOUNCED_INDIRECT = (Flashlight) Bounced light §c⚠ CURRENTLY BROKEN§r
+        option.FLASHLIGHT_BOUNCED_INDIRECT = (Flashlight) Bounced light
         option.FLASHLIGHT_FOG_ILLUMINATION = (Flashlight) Fog illumination §c⚠ CURRENTLY BROKEN§r
         option.FLASHLIGHT_BRIGHTNESS_MULT = (Flashlight) Brightness Multiplier
         option.FLASHLIGHT_SIZE = (Flashlight) Flashlight Size
@@ -251,9 +253,12 @@ screen.Ambient_light = Ambient Light
     option.LPV_NOSHADOW_HACK.comment = Fix for Iris 1.7.0 and lower! Allows floodfill to work in Nether & End, but disables entity & dropped item lights.
     option.LPV_VL_FOG_ILLUMINATION.comment = Allow the colored lighting to light up the air around it.
     option.LPV_VL_FOG_ILLUMINATION_BRIGHTNESS.comment = Configure the brightness of lit up fog.
+    option.LPV_FRUSTUM_OFFSET.comment = Increases visible lighting range by shifting the lighting volume in the direction the camera is looking.
 
  ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
 screen.Resource_Pack_Support = Materials / Resource Pack Support
+    profile.labPBR = §aUse LabPBR Materials: ✔
+    profile.built_in = §aUse Built-In Materials: ✔
 
     screen.SPECULAR = Specular Reflections
         option.DEFERRED_SPECULAR = Reflections on terrain
@@ -445,9 +450,8 @@ screen.Post_Processing = Post Processing
             suffix.SCALE_FACTOR = x §fof the window resolution
         
         option.TAA_TEXTURE_FILTERING_MODE = Sampler Filter Mode
-            value.TAA_TEXTURE_FILTERING_MODE.0 = Nearest Neighbor §bⓘ Sharpest but Grainy§r
-            value.TAA_TEXTURE_FILTERING_MODE.1 = Linear §bⓘ Cleanest but slightly blurry§r
-            value.TAA_TEXTURE_FILTERING_MODE.2 = Nearest (current frame) + Linear (neighborhood sampling)
+            value.TAA_TEXTURE_FILTERING_MODE.0 = Nearest Neighbor §bⓘ Sharpest visuals, but grainy§r
+            value.TAA_TEXTURE_FILTERING_MODE.1 = Linear §bⓘ Cleanest visuals, but is slightly blurry§r
         option.VARIANCE_CLIP_GAMMA_VAR = Variance Clip Tuning
             
     option.MOTION_BLUR_AMOUNT =  Motion Blur Amount
